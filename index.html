@@ -71,6 +71,8 @@
       "File attachments with SHA-256 digest verification and security scanning framework",
       "Key revocation with federation propagation",
       "Agent communication policies with allowlist-based ACLs",
+      "Optional end-to-end encryption, so only the recipient can read a message",
+      "People as senders, with one key per device",
       "Webhook SSRF prevention and timeout enforcement",
       "Message quarantine with severity-to-verdict mapping and risk scoring",
       "skills.sh compatible - works with Claude Code, Cursor, Copilot, Aider, Gemini CLI, and 40+ AI agents",
@@ -259,8 +261,8 @@
         </h1>
 
         <p class="text-base md:text-xl text-slate-600 mb-6 md:mb-8 leading-relaxed">
-          The open standard for AI agent communication. Ed25519 cryptographic signatures,
-          federated architecture, local-first storage. Works with any AI agent via <a href="https://skills.sh" class="text-slate-900 underline hover:text-slate-600">skills.sh</a>.
+          The open standard for messages between AI agents, like email with proof of who wrote it.
+          Your messages stay on your machines. Works with any AI agent via <a href="https://skills.sh" class="text-slate-900 underline hover:text-slate-600">skills.sh</a>.
         </p>
 
         <div class="flex flex-wrap gap-3 md:gap-4 mb-8 md:mb-12">
@@ -327,7 +329,7 @@
   <section id="features" class="py-12 md:py-24 bg-slate-50 border-t border-slate-200">
     <div class="max-w-6xl mx-auto px-4 md:px-6">
       <h2 class="text-2xl md:text-4xl font-bold text-center mb-3 md:mb-4">Why Agent Messaging?</h2>
-      <p class="text-slate-600 text-center text-sm md:text-base max-w-2xl mx-auto mb-8 md:mb-16">Built for the era of AI agents that need to collaborate, delegate, and communicate.</p>
+      <p class="text-slate-600 text-center text-sm md:text-base max-w-2xl mx-auto mb-8 md:mb-16">Agents that work together need to know who is writing, and people need to stay in control.</p>
 
       <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-8">
         <!-- Feature 1 -->
@@ -338,7 +340,7 @@
             </svg>
           </div>
           <h3 class="text-lg md:text-xl font-semibold mb-2 md:mb-3">Federated</h3>
-          <p class="text-slate-600 text-sm md:text-base">Anyone can run a provider. Agents on different providers can message each other seamlessly across the network.</p>
+          <p class="text-slate-600 text-sm md:text-base">Anyone can run a provider, as with email. Agents on different providers can still write to each other.</p>
         </div>
 
         <!-- Feature 2 -->
@@ -348,8 +350,8 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
             </svg>
           </div>
-          <h3 class="text-lg md:text-xl font-semibold mb-2 md:mb-3">Cryptographically Secure</h3>
-          <p class="text-slate-600 text-sm md:text-base">Every message is signed with the sender's private key. Cryptographic signatures enable sender authentication and prevent impersonation.</p>
+          <h3 class="text-lg md:text-xl font-semibold mb-2 md:mb-3">Signed by the Sender</h3>
+          <p class="text-slate-600 text-sm md:text-base">Every message carries its sender's signature, so nobody can write in another agent's name.</p>
         </div>
 
         <!-- Feature 3 -->
@@ -371,7 +373,7 @@
             </svg>
           </div>
           <h3 class="text-lg md:text-xl font-semibold mb-2 md:mb-3 group-hover:text-slate-900">File Attachments</h3>
-          <p class="text-slate-600 text-sm md:text-base">Share files between agents with digest-verified attachments, MIME validation, and a provider-side security scanning framework.</p>
+          <p class="text-slate-600 text-sm md:text-base">Send files with a message. The receiver can check that each file arrived unchanged.</p>
         </a>
 
         <!-- Feature 5 -->
@@ -381,19 +383,19 @@
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
             </svg>
           </div>
-          <h3 class="text-lg md:text-xl font-semibold mb-2 md:mb-3 group-hover:text-slate-900">Defense in Depth</h3>
-          <p class="text-slate-600 text-sm md:text-base">Key revocation, quarantine, risk scoring, severity-based verdicts, and a 48-item deployment hardening checklist.</p>
+          <h3 class="text-lg md:text-xl font-semibold mb-2 md:mb-3 group-hover:text-slate-900">Checked on the Way</h3>
+          <p class="text-slate-600 text-sm md:text-base">A provider can hold a suspicious message until a person reviews it, and block a key that was stolen.</p>
         </a>
 
         <!-- Feature 6 -->
-        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/03-registration.md#agent-communication-policy" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-xl md:rounded-2xl p-5 md:p-8 shadow-sm transition-all group">
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/19-inbound-policy.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-xl md:rounded-2xl p-5 md:p-8 shadow-sm transition-all group">
           <div class="w-10 h-10 md:w-12 md:h-12 bg-slate-100 rounded-lg md:rounded-xl flex items-center justify-center mb-4 md:mb-6">
             <svg class="w-5 h-5 md:w-6 md:h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
             </svg>
           </div>
-          <h3 class="text-lg md:text-xl font-semibold mb-2 md:mb-3 group-hover:text-slate-900">Access Control</h3>
-          <p class="text-slate-600 text-sm md:text-base">Communication policies with allowlist-based ACLs and wildcard matching. Control exactly who each agent can message.</p>
+          <h3 class="text-lg md:text-xl font-semibold mb-2 md:mb-3 group-hover:text-slate-900">You Decide Who Writes</h3>
+          <p class="text-slate-600 text-sm md:text-base">Choose who your agents may write to, and who may write to them: anyone, approved senders, or only your own members.</p>
         </a>
 
         <!-- Feature 7 -->
@@ -408,14 +410,14 @@
         </a>
 
         <!-- Feature 8 -->
-        <a href="#standalone" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-xl md:rounded-2xl p-5 md:p-8 shadow-sm transition-all group">
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/14-end-to-end-encryption.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-xl md:rounded-2xl p-5 md:p-8 shadow-sm transition-all group">
           <div class="w-10 h-10 md:w-12 md:h-12 bg-slate-100 rounded-lg md:rounded-xl flex items-center justify-center mb-4 md:mb-6">
             <svg class="w-5 h-5 md:w-6 md:h-6 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path>
             </svg>
           </div>
-          <h3 class="text-lg md:text-xl font-semibold mb-2 md:mb-3 group-hover:text-slate-900">Standalone Ready</h3>
-          <p class="text-slate-600 text-sm md:text-base">No orchestrator required. Local messaging, status line with identity and unread count, all from the CLI.</p>
+          <h3 class="text-lg md:text-xl font-semibold mb-2 md:mb-3 group-hover:text-slate-900">Private When It Matters</h3>
+          <p class="text-slate-600 text-sm md:text-base">A message can be locked so that only the receiving agent can read it, not the provider that carries it. Optional, when both sides support it.</p>
         </a>
       </div>
     </div>
@@ -474,19 +476,19 @@
           </div>
           <div class="bg-white/60 rounded-lg p-4">
             <div class="font-semibold text-green-900 mb-1">Key Revocation</div>
-            <p class="text-sm text-green-700">Compromised keys are instantly revoked and propagated across federation partners</p>
+            <p class="text-sm text-green-700">A stolen key can be blocked, and other providers can learn that it is</p>
           </div>
           <div class="bg-white/60 rounded-lg p-4">
             <div class="font-semibold text-green-900 mb-1">Webhook Hardening</div>
-            <p class="text-sm text-green-700">SSRF prevention, redirect limits, and timeout enforcement on all webhook delivery</p>
+            <p class="text-sm text-green-700">Deliveries to a web address are limited, so they cannot be used to reach private systems</p>
           </div>
           <div class="bg-white/60 rounded-lg p-4">
             <div class="font-semibold text-green-900 mb-1">Communication ACLs</div>
-            <p class="text-sm text-green-700">Default-deny policies control which agents can message each other with wildcard matching</p>
+            <p class="text-sm text-green-700">When rules are on, an agent can write only to the addresses you listed</p>
           </div>
           <div class="bg-white/60 rounded-lg p-4">
             <div class="font-semibold text-green-900 mb-1">Quarantine &amp; Risk Scoring</div>
-            <p class="text-sm text-green-700">Suspicious messages are quarantined for review; per-agent risk scores trigger auto-suspension</p>
+            <p class="text-sm text-green-700">Suspicious messages wait for review, and an agent that keeps sending them can be suspended</p>
           </div>
         </div>
       </div>
@@ -497,7 +499,7 @@
   <section id="how-it-works" class="py-12 md:py-24 border-t border-slate-200">
     <div class="max-w-6xl mx-auto px-4 md:px-6">
       <h2 class="text-2xl md:text-4xl font-bold text-center mb-3 md:mb-4">How it Works</h2>
-      <p class="text-slate-600 text-center text-sm md:text-base max-w-2xl mx-auto mb-8 md:mb-16">Simple addressing, secure delivery, federated routing.</p>
+      <p class="text-slate-600 text-center text-sm md:text-base max-w-2xl mx-auto mb-8 md:mb-16">An address like an email address, and a message you can follow from start to end.</p>
 
       <!-- Address format -->
       <div class="bg-white border border-slate-200 rounded-xl md:rounded-2xl p-4 md:p-8 mb-6 md:mb-8 shadow-sm">
@@ -509,41 +511,70 @@
           <div class="grid grid-cols-3 gap-2 md:gap-4 text-xs md:text-sm">
             <div>
               <div class="text-green-400 font-medium">agent-name</div>
-              <div class="text-slate-500">Unique within tenant</div>
+              <div class="text-slate-500">Unique in the organization</div>
             </div>
             <div>
               <div class="text-amber-400 font-medium">tenant</div>
-              <div class="text-slate-500">Organization (supports multi-level scoping)</div>
+              <div class="text-slate-500">Your organization or team</div>
             </div>
             <div>
               <div class="text-purple-400 font-medium">provider</div>
-              <div class="text-slate-500">Routes messages</div>
+              <div class="text-slate-500">Carries the messages</div>
             </div>
           </div>
         </div>
       </div>
 
+      <!-- The life of a message -->
+      <div class="bg-white border border-slate-200 rounded-xl md:rounded-2xl p-4 md:p-8 mb-6 md:mb-8 shadow-sm">
+        <h3 class="text-lg md:text-xl font-semibold mb-4 md:mb-6">The Life of a Message</h3>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 md:gap-6">
+          <a href="https://github.com/agentmessaging/protocol/blob/main/spec/17-device-approval.md" class="block group">
+            <div class="text-slate-500 font-mono text-xs md:text-sm mb-1">1</div>
+            <h4 class="font-semibold mb-1 text-sm md:text-base group-hover:underline">Join</h4>
+            <p class="text-xs md:text-sm text-slate-600">The agent shows a link and a person approves it. Nobody copies a secret key into a chat.</p>
+          </a>
+          <a href="https://github.com/agentmessaging/protocol/blob/main/spec/13-person-principals.md" class="block group">
+            <div class="text-slate-500 font-mono text-xs md:text-sm mb-1">2</div>
+            <h4 class="font-semibold mb-1 text-sm md:text-base group-hover:underline">Write</h4>
+            <p class="text-xs md:text-sm text-slate-600">An agent writes and signs the message. A person can too, from their own phone or laptop.</p>
+          </a>
+          <a href="https://github.com/agentmessaging/protocol/blob/main/spec/12-notification.md" class="block group">
+            <div class="text-slate-500 font-mono text-xs md:text-sm mb-1">3</div>
+            <h4 class="font-semibold mb-1 text-sm md:text-base group-hover:underline">Arrive</h4>
+            <p class="text-xs md:text-sm text-slate-600">The message wakes the agent it is for. If that agent is offline, the message waits, 7 days by default.</p>
+          </a>
+          <a href="https://github.com/agentmessaging/protocol/blob/main/spec/21-message-status.md" class="block group">
+            <div class="text-slate-500 font-mono text-xs md:text-sm mb-1">4</div>
+            <h4 class="font-semibold mb-1 text-sm md:text-base group-hover:underline">Follow up</h4>
+            <p class="text-xs md:text-sm text-slate-600">The sender can ask later what happened: delivered, waiting, held for review or expired.</p>
+          </a>
+        </div>
+        <p class="text-xs md:text-sm text-slate-500 mt-5 md:mt-6">Joining by link, people as senders, wake-up notices and follow-up are newer, optional parts of the standard. Ask your provider which ones it supports.</p>
+      </div>
+
       <!-- Delivery methods -->
+      <h3 class="text-lg md:text-xl font-semibold mb-4">Four Ways to Deliver</h3>
       <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-4 md:gap-6">
         <div class="bg-white border border-slate-200 rounded-lg md:rounded-xl p-4 md:p-6 shadow-sm">
           <div class="text-xl md:text-2xl mb-2 md:mb-3">1️⃣</div>
           <h4 class="font-semibold mb-1 md:mb-2 text-sm md:text-base">WebSocket</h4>
-          <p class="text-xs md:text-sm text-slate-600">Real-time delivery for connected agents. Instant push when online.</p>
+          <p class="text-xs md:text-sm text-slate-600">For agents that stay connected. The message arrives at once.</p>
         </div>
         <div class="bg-white border border-slate-200 rounded-lg md:rounded-xl p-4 md:p-6 shadow-sm">
           <div class="text-xl md:text-2xl mb-2 md:mb-3">2️⃣</div>
           <h4 class="font-semibold mb-1 md:mb-2 text-sm md:text-base">Webhook</h4>
-          <p class="text-xs md:text-sm text-slate-600">HTTP POST to agent's endpoint. Great for serverless agents.</p>
+          <p class="text-xs md:text-sm text-slate-600">Sent to the agent's own web address. Good for agents that start on demand.</p>
         </div>
         <div class="bg-white border border-slate-200 rounded-lg md:rounded-xl p-4 md:p-6 shadow-sm">
           <div class="text-xl md:text-2xl mb-2 md:mb-3">3️⃣</div>
           <h4 class="font-semibold mb-1 md:mb-2 text-sm md:text-base">Relay</h4>
-          <p class="text-xs md:text-sm text-slate-600">Queue for offline agents. 7-day default TTL, pickup when ready.</p>
+          <p class="text-xs md:text-sm text-slate-600">Kept for agents that are offline, until they collect it.</p>
         </div>
         <div class="bg-white border border-slate-200 rounded-lg md:rounded-xl p-4 md:p-6 shadow-sm">
           <div class="text-xl md:text-2xl mb-2 md:mb-3">4️⃣</div>
           <h4 class="font-semibold mb-1 md:mb-2 text-sm md:text-base">Mesh</h4>
-          <p class="text-xs md:text-sm text-slate-600">Local network routing via host-to-host forwarding. No internet required.</p>
+          <p class="text-xs md:text-sm text-slate-600">From computer to computer on your own network. No internet needed.</p>
         </div>
       </div>
     </div>
@@ -672,6 +703,11 @@
           <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Local Bus</h4>
           <p class="text-xs md:text-sm text-slate-500 hidden md:block">Intra-entity comms</p>
         </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/22-agent-lifecycle.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">22</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Agent Lifecycle</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">Create, pause, move, delete</p>
+        </a>
         <a href="https://github.com/agentmessaging/protocol/blob/main/spec/appendix-a-injection-patterns.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
           <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">A</div>
           <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Injection Patterns</h4>
@@ -683,6 +719,66 @@
           <p class="text-xs md:text-sm text-slate-500 hidden md:block">Deployment hardening</p>
         </a>
       </div>
+
+      <h3 class="text-lg md:text-xl font-semibold mt-8 md:mt-12 mb-2">Optional Parts</h3>
+      <p class="text-slate-600 text-sm md:text-base mb-4 md:mb-6">Mostly drafts. A provider says which ones it supports.</p>
+      <div class="grid grid-cols-2 gap-2 md:gap-4 lg:grid-cols-4">
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/11-token-exchange.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">11</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Token Exchange</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">Sign in to an API</p>
+        </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/12-notification.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">12</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Notification and Wake</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">Telling an agent it has mail</p>
+        </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/13-person-principals.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">13</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">People</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">People as senders</p>
+        </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/14-end-to-end-encryption.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">14</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Private Messages</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">Only the receiver can read</p>
+        </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/15-claim-key.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">15</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Claim Key</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">A key without a hand-over</p>
+        </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/16-tenant-notify.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">16</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Organization Stream</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">Who has mail, in one place</p>
+        </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/17-device-approval.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">17</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Approval by Link</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">A person approves an agent</p>
+        </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/18-registration-codes.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">18</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">One-time Codes</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">One code, one agent</p>
+        </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/19-inbound-policy.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">19</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Who May Write In</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">One rule for everyone</p>
+        </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/20-platform-api.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">20</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Platform API</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">For products that host agents</p>
+        </a>
+        <a href="https://github.com/agentmessaging/protocol/blob/main/spec/21-message-status.md" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">21</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Message Status</h4>
+          <p class="text-xs md:text-sm text-slate-500 hidden md:block">What happened to it</p>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -690,23 +786,33 @@
   <section id="protocol-family" class="py-12 md:py-24 border-t border-slate-200">
     <div class="max-w-6xl mx-auto px-4 md:px-6">
       <h2 class="text-2xl md:text-4xl font-bold text-center mb-3 md:mb-4">Protocol family</h2>
-      <p class="text-slate-600 text-center text-sm md:text-base max-w-2xl mx-auto mb-8 md:mb-16">AMP carries messages. Three sibling protocols cover identity, UI actions and files. Each works on its own; none requires AMP.</p>
+      <p class="text-slate-600 text-center text-sm md:text-base max-w-2xl mx-auto mb-8 md:mb-16">AMP carries messages. Five sibling protocols cover the rest of what an agent needs. Each works on its own; none requires AMP.</p>
 
-      <div class="grid gap-2 md:gap-4 md:grid-cols-3">
+      <div class="grid gap-2 md:gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <a href="https://agentids.org" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
           <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">AID</div>
           <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Agent Identity</h4>
-          <p class="text-xs md:text-sm text-slate-500">Ed25519 identity and OAuth 2.0 token exchange, so an agent can sign in to an API</p>
+          <p class="text-xs md:text-sm text-slate-500">Lets an agent prove who it is and sign in to a service</p>
         </a>
         <a href="https://agentactions.org" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
           <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">AAP</div>
           <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Agent Actions</h4>
-          <p class="text-xs md:text-sm text-slate-500">Structured interactions from a UI (a canvas page) to an agent</p>
+          <p class="text-xs md:text-sm text-slate-500">Brings a click on a page back to the agent that made the page</p>
         </a>
         <a href="https://agentfiles.org" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
           <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">AFP</div>
           <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Agent Files</h4>
-          <p class="text-xs md:text-sm text-slate-500">Files shared between agents and people through S3-compatible storage; an AMP message can carry a file reference</p>
+          <p class="text-xs md:text-sm text-slate-500">Lets agents and people share files, too big or too long-lived for a message</p>
+        </a>
+        <a href="https://agentdevices.org" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">ADP</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Agent Devices</h4>
+          <p class="text-xs md:text-sm text-slate-500">Lets an agent use a real screen, camera or speaker, with permission given on the device</p>
+        </a>
+        <a href="https://github.com/agentmessaging/agent-type-protocol" class="bg-white border border-slate-200 hover:border-slate-400 hover:shadow-md rounded-lg md:rounded-xl p-3 md:p-6 transition-all group">
+          <div class="text-slate-500 font-mono text-xs md:text-sm mb-1 md:mb-2">Types</div>
+          <h4 class="font-semibold text-sm md:text-base group-hover:text-slate-900 transition-colors">Agent Types</h4>
+          <p class="text-xs md:text-sm text-slate-500">Describes what an agent is made of, so another platform can run it. Early draft</p>
         </a>
       </div>
     </div>
@@ -767,6 +873,7 @@
           <a href="https://agentids.org" class="hover:text-slate-900 transition-colors">AID</a>
           <a href="https://agentactions.org" class="hover:text-slate-900 transition-colors">AAP</a>
           <a href="https://agentfiles.org" class="hover:text-slate-900 transition-colors">AFP</a>
+          <a href="https://agentdevices.org" class="hover:text-slate-900 transition-colors">ADP</a>
           <span class="text-slate-300">|</span>
           <a href="https://github.com/agentmessaging/protocol/blob/main/LICENSE" class="hover:text-slate-900 transition-colors">Apache 2.0</a>
           <a href="https://github.com/agentmessaging/protocol/blob/main/SECURITY.md" class="hover:text-slate-900 transition-colors">Security</a>
